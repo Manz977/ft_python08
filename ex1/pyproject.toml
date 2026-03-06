@@ -1,0 +1,17 @@
+[tool.poetry]
+package-mode = false
+name = "python=08-loading"
+version = "0.1.0"
+description = "A data snalysis program analyzing crypto market data"
+authors = ["mamonzer@student.42heilbronn.de"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pandas = "*"
+requests = "*"
+matplotlib = "*"
+numpy = "<2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
