@@ -2,19 +2,20 @@ import sys
 import os
 import site
 
-
+#This function check if the virtual environment is atctive
+#by checking if the path is different. If its that means the VM is active
 def check_venv() -> bool:
     return sys.prefix != sys.base_prefix
 
-
+#This checks if the script is am environment managed by uv
 def is_uv_env() -> bool:
     return "UV_PROJECTS_ENVIROMENT" in os.environ
 
-
+#this function return the full path to the environment
 def venv_name() -> str:
     return os.path.basename(sys.prefix)
 
-
+#This attempts to find where third-party packages are installed
 def package_path() -> list:
     try:
         return site.getsitepackages()
@@ -23,7 +24,7 @@ def package_path() -> list:
 
 
 def main() -> None:
-    # Get custom venv name from command line or use default
+
     venv_name_arg = sys.argv[1] if len(sys.argv) > 1 else "matrix_env"
 
     try:
@@ -48,7 +49,7 @@ def main() -> None:
                 else:
                     print(
                         f"Package installation path: "
-                        f"{site.getusersitepackages()}"
+                        f"\n{site.getusersitepackages()}"
                     )
             except Exception as e:
                 print(f"Could not determine package path: {e}")

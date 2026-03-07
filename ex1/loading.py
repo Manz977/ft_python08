@@ -61,7 +61,7 @@ def numpy_use(df: "pd.DataFrame") -> None:
         print(f"\nAverage Crypto Price: ${avg:.2f}")
 
 
-def visualize_data(df: "pd.DataFrame"):
+def visualize_data(df: "pd.DataFrame") -> None:
     top_10 = df.head(10).copy()
 
     top_10['lastPrice'] = pd.to_numeric(top_10['lastPrice'])
